@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteRows from '../components/NoteRows.astro';
+import { getNotes, groupBy, year } from '../lib/notes';
+
+const notes = await getNotes();
+const byYear = groupBy(notes, (n) => year(n.date));
+---
+
+<Base>
+  <div class="stack">
+    <p class="lead">Claude と話しながら学んだことのノート。思いついた疑問を Claude に受けてもらい、説明を受けながら、テーマの全体像と自分の解釈をセットで育てた記録です。</p>
+    {notes.length === 0 && <p class="empty">まだノートがありません。</p>}
+    {byYear.map(([y, items]) => (
+      <section class="group">
+        <h2>{y}</h2>
+        <NoteRows notes={items} />
+      </section>
+    ))}
+  </div>
+</Base>

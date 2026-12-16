@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import { getNotes, type Note } from '../../lib/notes';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const tags = [...new Set(notes.flatMap((n) => n.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag, notes: notes.filter((n) => n.tags.includes(tag)) } }));
+}
+
+interface Props { tag: string; notes: Note[] }
+const { tag, notes } = Astro.props;
+---
+
+<Base title={tag} nav="tags">
+  <h1 class="page-title">{tag}</h1>
+  <p class="section-label">{notes.length}件</p>
+  <NoteRows notes={notes} fullDate />
+  <p class="more"><a href="/tags/">すべてのタグ</a></p>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tag from '../../components/Tag.astro';
+import { getNotes, tagCounts } from '../../lib/notes';
+
+const counts = tagCounts(await getNotes());
+---
+
+<Base title="タグ" nav="tags">
+  <h1 class="page-title">タグ</h1>
+  {counts.length === 0 && <p class="empty">まだタグがありません。</p>}
+  <div class="tags">{counts.map(({ tag, count }) => <Tag tag={tag} count={count} />)}</div>
+</Base>

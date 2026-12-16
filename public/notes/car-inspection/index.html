@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車の基礎知識と車検メモ</title>
+<meta name="claude:search" content="車の仕組み（エンジン、変速機、ブレーキ、電装）を図と表で整理し、学びながら考えたことをメモとして添え、車検で確認される項目、よく提案される交換部品、実際の車検明細の評価、次回車検へのチェックリストをまとめた個人用の学習ノート。自動車整備の入門書やメンテナンス手帳のような読み物ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#1b1f27,#e8ebf0);--muted:light-dark(#5a6270,#a3abb8);--line:light-dark(#dfe3ea,#2c3442);--band:#0a2540;--sky:#8fd3ff;--accent:light-dark(#d6336c,#ff5c8a);--soft:light-dark(#f3f6fa,#171d28);--t:light-dark(#6b7280,#9aa3b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h2{font-size:26px;line-height:1.25;margin:56px 0 12px;padding-top:12px;border-top:3px solid var(--band)}h3{font-size:19px;margin:32px 0 8px}h2 .no{color:var(--accent);margin-right:10px}
+.part{margin:72px 0 0;padding:22px 24px;background:var(--band);color:#fff;border-radius:12px;font-size:clamp(24px,4vw,30px);font-weight:700;line-height:1.3}.part small{display:block;font-size:14px;font-weight:500;color:var(--sky)}.part+h2{margin-top:28px}
+.memo{margin:16px 0 8px;padding:2px 0 2px 14px;border-left:3px solid var(--line);font-size:15px}.memo .tag{display:block;font-size:12px;font-weight:500;color:var(--muted)}.memo p{margin:2px 0}.memo .qa+.qa{margin-top:10px}.memo .a{color:var(--muted)}.memo .a::before{content:"→ ";color:var(--accent);font-weight:700}
+p{margin:10px 0}main{max-width:880px;margin:0 auto;padding:0 18px 80px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:500}
+figure{margin:20px 0;padding:14px;background:var(--soft);border-radius:12px}figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.note{border-left:4px solid var(--accent);padding:8px 14px;background:var(--soft);margin:16px 0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+svg .t{font-size:14px;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--muted)}svg .th{font-size:14px;font-weight:500;fill:var(--ink)}svg text{font-family:"Noto Sans JP",sans-serif}
+svg .leader{stroke:var(--t);stroke-width:.6;stroke-dasharray:3 3;fill:none}svg .arr{stroke:var(--t);stroke-width:1.5;fill:none}
+.c-coral>rect,.c-coral>circle,rect.c-coral,circle.c-coral{fill:light-dark(#FAECE7,#712B13);stroke:light-dark(#993C1D,#F0997B)}.c-coral>text{fill:light-dark(#712B13,#FAECE7)}
+.c-blue>rect,rect.c-blue{fill:light-dark(#E6F1FB,#0C447C);stroke:light-dark(#185FA5,#85B7EB)}
+.c-gray>rect,.c-gray>circle,rect.c-gray,circle.c-gray{fill:light-dark(#EFEFEF,#444444);stroke:light-dark(#5E5E5E,#B3B3B3)}
+.c-amber>rect,rect.c-amber{fill:light-dark(#FAEEDA,#633806);stroke:light-dark(#854F0B,#EF9F27)}
+.c-purple>rect,rect.c-purple{fill:light-dark(#EEEDFE,#3C3489);stroke:light-dark(#534AB7,#AFA9EC)}.c-purple>text{fill:light-dark(#3C3489,#EEEDFE)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:44px 18px 36px}header .in{max-width:880px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 14px;font-weight:700}
+header p{color:#d6e6f5;margin:6px 0;max-width:62ch}header .kv{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:14px;color:var(--sky)}
+header .kv b{display:block;color:#fff;font-size:20px;font-weight:500}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}nav .scroll{display:flex;gap:4px;max-width:880px;margin:0 auto;padding:8px 12px;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px}nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--sky)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+</style>
+<header><div class="in">
+<h1>車の基礎知識と車検メモ</h1>
+<p>2026年12月の車検をきっかけに、車の仕組みと、車検・メンテナンスで見るべき点を整理したノートです。次の車検で、見積もりの各項目が何の部品で、今回本当に必要かを自分で判断できるようにするのが目的です。各節の最後の「メモ」は、学ぶ途中で浮かんだ疑問や自分なりの解釈（上段）と、その答え合わせ（→）の記録です。</p>
+</div></header>
+<nav><div class="scroll">
+<a href="#overview">1-1 全体像</a><a href="#engine">1-2 エンジン</a><a href="#fluids">1-3 オイル・冷却水ほか</a><a href="#drive">1-4 駆動系</a><a href="#chassis">1-5 走る・止まる</a><a href="#electric">1-6 電装</a><a href="#shaken">2-1 車検とは</a><a href="#items">2-2 点検・交換項目</a><a href="#record">2-3 今回の記録</a><a href="#next">2-4 次回チェックリスト</a>
+</div></nav>
+
+<main>
+
+<div class="part"><small>第1部</small>車の基礎知識</div>
+<h2 id="overview"><span class="no">1-1</span>全体像：5つの系統とそのつながり</h2>
+<p>車は「エンジンで回転の力を作る → 変速機で調整してタイヤに伝える → ブレーキで止める」という流れでできていて、モジュール同士は「回転する軸」でつながっています。この車はガソリン車で、アイドリングストップ付き、前輪で走る方式（FF）です。</p>
+
+<figure>
+<svg width="100%" viewBox="0 0 680 380" role="img"><title>車の主要部品の配置図</title><desc>横から見た車の透視図。前方にエンジン、ラジエーター、バッテリー、変速機があり、車輪にブレーキ、床下にマフラーがある。</desc>
+<path d="M45 250 L45 190 Q48 172 75 168 L160 164 L205 112 L335 110 L385 160 L425 170 Q434 176 434 200 L434 250" fill="none" stroke="var(--t)" stroke-width="1.5"/>
+<line x1="45" y1="250" x2="88" y2="250" stroke="var(--t)" stroke-width="1.5"/><line x1="152" y1="250" x2="328" y2="250" stroke="var(--t)" stroke-width="1.5"/><line x1="392" y1="250" x2="434" y2="250" stroke="var(--t)" stroke-width="1.5"/>
+<line x1="160" y1="164" x2="385" y2="160" stroke="var(--t)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect class="c-coral" x="64" y="178" width="66" height="48" rx="4" stroke-width="0.5"/>
+<rect class="c-blue" x="50" y="180" width="8" height="46" rx="2" stroke-width="0.5"/>
+<rect class="c-gray" x="138" y="172" width="22" height="16" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="134" y="204" width="32" height="24" rx="3" stroke-width="0.5"/>
+<rect x="44" y="170" width="9" height="7" rx="2" fill="#EF9F27"/>
+<line x1="180" y1="158" x2="208" y2="150" stroke="var(--t)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="120" cy="250" r="28" fill="none" stroke="var(--t)" stroke-width="7"/><circle cx="360" cy="250" r="28" fill="none" stroke="var(--t)" stroke-width="7"/>
+<circle class="c-gray" cx="120" cy="250" r="13" stroke-width="1"/><circle class="c-gray" cx="360" cy="250" r="13" stroke-width="1"/>
+<path d="M140 232 L180 268 L330 268" fill="none" stroke="var(--t)" stroke-width="2"/>
+<rect class="c-gray" x="240" y="262" width="50" height="12" rx="4" stroke-width="0.5"/>
+<line class="leader" x1="195" y1="154" x2="444" y2="60"/><text class="ts" x="450" y="64">ワイパー</text>
+<line class="leader" x1="48" y1="173" x2="444" y2="95"/><text class="ts" x="450" y="99">ライト類</text>
+<line class="leader" x1="155" y1="178" x2="444" y2="130"/><text class="ts" x="450" y="134">バッテリー</text>
+<line class="leader" x1="110" y1="190" x2="444" y2="165"/><text class="ts" x="450" y="169">エンジン（エンジンオイル）</text>
+<line class="leader" x1="54" y1="215" x2="444" y2="200"/><text class="ts" x="450" y="204">ラジエーター（冷却水）</text>
+<line class="leader" x1="160" y1="222" x2="444" y2="235"/><text class="ts" x="450" y="239">変速機（CVTフルード）</text>
+<line class="leader" x1="370" y1="246" x2="444" y2="270"/><text class="ts" x="450" y="274">ブレーキ（パッド・フルード）</text>
+<line class="leader" x1="380" y1="272" x2="444" y2="305"/><text class="ts" x="450" y="309">タイヤ・足回り</text>
+<line class="leader" x1="290" y1="270" x2="444" y2="340"/><text class="ts" x="450" y="344">マフラー（排気）</text>
+</svg>
+<figcaption>図1　主な部品がある場所（横から見た透視図）</figcaption>
+</figure>
+
+<h3>5つの系統</h3>
+<table class="stack"><thead><tr><th>系統</th><th>役割</th><th>主な部品</th></tr></thead><tbody>
+<tr><td>① 動力</td><td>ガソリンを燃やして回転の力を作る</td><td>エンジン、エンジンオイル、冷却水、エアフィルター、スパークプラグ</td></tr>
+<tr><td>② 駆動</td><td>エンジンの回転を速度に合わせて変換し、タイヤへ伝える</td><td>変速機（CVT）、デフ、ドライブシャフト</td></tr>
+<tr><td>③ 走る・曲がる・止まる</td><td>路面と接して車を支え、止める</td><td>タイヤ、サスペンション、ブレーキ</td></tr>
+<tr><td>④ 電装</td><td>電気で動くもの全般</td><td>バッテリー、オルタネーター、ライト、ワイパー、ホーン</td></tr>
+<tr><td>⑤ 車体・排気</td><td>骨格と排ガスの出口</td><td>ボディ、マフラー</td></tr>
+</tbody></table>
+<p>車の中には役割の違う液体が何種類も入っています。エンジンオイルはエンジン用、CVTフルードは変速機用、ブレーキフルードはブレーキ用、冷却水はエンジンを冷やす用で、それぞれまったくの別物です。見積もりにいろいろなオイルが並ぶのはそのためです。</p>
+
+<h3>動力入力・制御入力・出力で見た全体像</h3>
+<p>トランジスタにソース・ドレイン間の電圧（動力）とゲート電圧（制御）があるように、各モジュールには「動力の入力」と「制御信号の入力」があります。アクセルを踏む軽い力が、エンジンを流れる大きなエネルギーを制御しています。</p>
+<figure>
+<svg width="100%" viewBox="0 0 680 330" role="img"><title>駆動系の動力の流れと制御信号</title><desc>燃料と空気からエンジン、変速機、デフとシャフト、タイヤへ動力が実線で流れる。アクセルがエンジンへ、コンピューターが変速機へ、ブレーキがタイヤへ点線で制御信号を送る。</desc>
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-purple"><rect x="162" y="80" width="110" height="44" rx="6" stroke-width="0.5"/><text class="th" x="217" y="102" text-anchor="middle" dominant-baseline="central">アクセル</text></g>
+<g class="c-purple"><rect x="284" y="80" width="110" height="44" rx="6" stroke-width="0.5"/><text class="th" x="339" y="102" text-anchor="middle" dominant-baseline="central">コンピューター</text></g>
+<g class="c-purple"><rect x="528" y="80" width="110" height="44" rx="6" stroke-width="0.5"/><text class="th" x="583" y="102" text-anchor="middle" dominant-baseline="central">ブレーキ</text></g>
+<line x1="272" y1="102" x2="282" y2="102" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+<line x1="217" y1="124" x2="217" y2="196" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+<line x1="339" y1="124" x2="339" y2="196" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+<line x1="583" y1="124" x2="583" y2="196" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+<g class="c-coral"><rect x="40" y="200" width="110" height="50" rx="6" stroke-width="0.5"/><text class="th" x="95" y="225" text-anchor="middle" dominant-baseline="central">燃料＋空気</text></g>
+<g class="c-coral"><rect x="162" y="200" width="110" height="50" rx="6" stroke-width="0.5"/><text class="th" x="217" y="225" text-anchor="middle" dominant-baseline="central">エンジン</text></g>
+<g class="c-coral"><rect x="284" y="200" width="110" height="50" rx="6" stroke-width="0.5"/><text class="th" x="339" y="225" text-anchor="middle" dominant-baseline="central">変速機</text></g>
+<g class="c-coral"><rect x="406" y="200" width="110" height="50" rx="6" stroke-width="0.5"/><text class="th" x="461" y="225" text-anchor="middle" dominant-baseline="central">デフ・シャフト</text></g>
+<g class="c-coral"><rect x="528" y="200" width="110" height="50" rx="6" stroke-width="0.5"/><text class="th" x="583" y="225" text-anchor="middle" dominant-baseline="central">タイヤ</text></g>
+<line x1="150" y1="225" x2="160" y2="225" class="arr" marker-end="url(#ar4)"/><line x1="272" y1="225" x2="282" y2="225" class="arr" marker-end="url(#ar4)"/><line x1="394" y1="225" x2="404" y2="225" class="arr" marker-end="url(#ar4)"/><line x1="516" y1="225" x2="526" y2="225" class="arr" marker-end="url(#ar4)"/>
+<line x1="40" y1="290" x2="70" y2="290" stroke="var(--t)" stroke-width="1.5"/><text class="ts" x="78" y="294">動力（エネルギーの流れ）</text>
+<line x1="300" y1="290" x2="330" y2="290" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="4 3"/><text class="ts" x="338" y="294">制御信号（人やコンピューターの指示）</text>
+</svg>
+<figcaption>図2　動力の流れ（実線）と制御信号（点線）</figcaption>
+</figure>
+<table class="stack"><thead><tr><th>モジュール</th><th>動力入力</th><th>制御入力</th><th>出力</th><th>副産物</th></tr></thead><tbody>
+<tr><td>エンジン</td><td>燃料＋空気（化学エネルギー）</td><td>アクセル（＝トルクの指示）</td><td>回転軸のトルク</td><td>熱（冷却水と排気へ）、排ガス</td></tr>
+<tr><td>変速機</td><td>エンジンの回転</td><td>シフトレバー（P/R/N/D）、コンピューターのギア指示</td><td>比率を変えた回転</td><td>少しの熱</td></tr>
+<tr><td>デフ・ドライブシャフト</td><td>変速機の回転</td><td>なし（受け身で動く）</td><td>左右のタイヤの回転</td><td>―</td></tr>
+<tr><td>ブレーキ</td><td>車の運動エネルギー</td><td>ブレーキペダル</td><td>減速</td><td>大量の熱</td></tr>
+<tr><td>オルタネーター</td><td>エンジンの回転の一部</td><td>コンピューターの発電制御</td><td>電気（電装品とバッテリーへ）</td><td>―</td></tr>
+</tbody></table>
+<p>ハンドルも制御入力のひとつで、前輪の向きを決めています。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>モジュール間のつながりは「入力・機能・出力」で捉えるとわかりやすい（オブジェクト指向的な発想）。ただ入力には2種類ある。トランジスタにソース・ドレイン電圧とゲート電圧があるように、車にも「動力の入力」と、アクセルのような「制御信号の入力」があるはず。</p><p class="a">その整理で合っていた。上の図と表がその結果。どのモジュールも「回転する軸」でつながっていて、インターフェースが統一されているのも面白い。</p></div></aside>
+
+<h2 id="engine"><span class="no">1-2</span>エンジン：燃やした熱で気体を膨らませ、回転に変える</h2>
+<p>エンジンはシリンダーの中でガソリンを燃やし、その膨張でピストンを押し下げ、クランクシャフトで上下運動を回転に変える装置です（内燃機関）。火力発電と同じく熱を動きに変えますが、出力は電気ではなく回転です。熱効率は30〜40%ほどで、残りは排気と冷却水が熱として運び出します。</p>
+
+<figure>
+<svg width="100%" viewBox="0 0 680 360" role="img"><title>エンジンの断面図</title><desc>シリンダーの中のピストン、上部のスパークプラグ、エアフィルターを通った空気の入口と排気の出口。周囲を冷却水が流れてラジエーターで冷やされ、下部のオイルパンにエンジンオイルがたまる。</desc>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="c-gray" x="200" y="80" width="160" height="20" rx="3" stroke-width="0.5"/>
+<rect class="c-blue" x="204" y="100" width="14" height="140" rx="2" stroke-width="0.5"/><rect class="c-blue" x="342" y="100" width="14" height="140" rx="2" stroke-width="0.5"/>
+<line x1="220" y1="100" x2="220" y2="240" stroke="var(--t)" stroke-width="1.5"/><line x1="340" y1="100" x2="340" y2="240" stroke="var(--t)" stroke-width="1.5"/>
+<rect class="c-coral" x="222" y="100" width="116" height="48" stroke-width="0"/>
+<rect class="c-gray" x="224" y="148" width="112" height="34" rx="3" stroke-width="0.5"/>
+<rect x="276" y="46" width="8" height="58" rx="2" fill="var(--t)"/>
+<line x1="280" y1="182" x2="292" y2="258" stroke="var(--t)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="280" cy="268" r="16" fill="none" stroke="var(--t)" stroke-width="2"/>
+<rect x="200" y="240" width="160" height="60" rx="4" fill="none" stroke="var(--t)" stroke-width="1"/>
+<rect class="c-amber" x="210" y="300" width="140" height="24" rx="4" stroke-width="0.5"/>
+<rect class="c-gray" x="50" y="70" width="80" height="36" rx="4" stroke-width="0.5"/><text class="ts" x="50" y="126">エアフィルター</text>
+<path d="M130 88 L232 88 L242 98" fill="none" stroke="var(--t)" stroke-width="1.5" marker-end="url(#ar2)"/>
+<path d="M318 98 L328 88 L420 88" fill="none" stroke="#D85A30" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect class="c-blue" x="64" y="170" width="46" height="90" rx="4" stroke-width="0.5"/><rect class="c-gray" x="46" y="185" width="10" height="60" rx="2" stroke-width="0.5"/>
+<path d="M204 140 L150 140 L150 180 L110 180" fill="none" stroke="#378ADD" stroke-width="2" marker-end="url(#ar2)"/>
+<path d="M110 250 L150 250 L150 220 L204 220" fill="none" stroke="#378ADD" stroke-width="2" marker-end="url(#ar2)"/>
+<text class="ts" x="40" y="286">ラジエーター＋ファン</text>
+<line class="leader" x1="284" y1="56" x2="444" y2="52"/><text class="ts" x="450" y="56">スパークプラグ（点火）</text>
+<text class="ts" x="430" y="92">排気 → マフラーへ</text>
+<line class="leader" x1="330" y1="128" x2="444" y2="132"/><text class="ts" x="450" y="136">燃焼室（空気＋ガソリン）</text>
+<line class="leader" x1="330" y1="168" x2="444" y2="168"/><text class="ts" x="450" y="172">ピストン（外周にリング）</text>
+<line class="leader" x1="356" y1="205" x2="444" y2="205"/><text class="ts" x="450" y="209">冷却水の通り道</text>
+<line class="leader" x1="296" y1="268" x2="444" y2="258"/><text class="ts" x="450" y="262">クランクシャフト（回転へ）</text>
+<line class="leader" x1="350" y1="312" x2="444" y2="312"/><text class="ts" x="450" y="316">エンジンオイル（オイルパン）</text>
+</svg>
+<figcaption>図3　エンジンの断面。燃焼室の上に吸気・排気のバルブがあり、ピストンより下はオイルの空間</figcaption>
+</figure>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>エンジンは、ガソリンを燃やしてその力を回転に変えるモジュール。車の中で火力発電をしているようなもの？</p><p class="a">ほぼその通り。違いは2つ。火力発電はボイラーの外で燃やして蒸気でタービンを回すが、エンジンはシリンダーの中で直接燃やす（内燃機関）。そして出力は電気ではなく回転。</p></div></aside>
+
+<h3>4つの工程（4サイクル）</h3>
+<p>1つのシリンダーの中では、次の4工程をクランク2回転で1回ずつ繰り返しています。</p>
+<ol>
+<li>吸気：空気とガソリンを吸い込む（吸気バルブだけが開く）</li>
+<li>圧縮：ピストンで押し縮める（バルブはどちらも閉じる）</li>
+<li>燃焼：スパークプラグで点火し、膨張でピストンが押し下げられる（バルブはどちらも閉じる）</li>
+<li>排気：燃えたガスを押し出す（排気バルブだけが開く）</li>
+</ol>
+
+<h3>なぜ空気を吸うのか：動力源は「温度上昇による圧力上昇」</h3>
+<p>ガソリンを燃やすには酸素が必要で、それを空気から取り込みます。ガソリンが液体から気体になる膨張は動力にはほとんど使われていません。理想気体の式 PV = nRT で考えると、次のようになります。</p>
+<ul>
+<li>n（気体の量）はほとんど増えない：燃焼（C₈H₁₈ + 12.5 O₂ → 8 CO₂ + 9 H₂O）で分子は少し増えますが、空気の約8割は燃焼に関わらない窒素なので、全体では数%しか増えません。</li>
+<li>T（温度）が一気に上がる：燃焼の熱で気体は2000℃超まで熱せられ、体積がほぼ一定のまま圧力が数倍に跳ね上がってピストンを押します。</li>
+</ul>
+<p>ガソリンは熱源、空気（主に窒素）は熱せられて膨らむ作動流体です。燃料と空気の比率は重さで約1:15、気体の体積で約1:60。シリンダーの中身はほとんど空気なので、入口のエアフィルターが重要になります。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>ガソリンが液体から気体になるときの体積変化でエンジンを回していると思っていた。でも空気も吸うなら、酸素と一緒にガソリンを燃やして、燃えた後にできる気体が大きな体積を占める、ということ？</p><p class="a">酸素が必要なのは正解。ただ、効いているのは気体の量（n）の増加ではなく、温度（T）の上昇。PV = nRT で、体積一定のまま温度が数倍になるので圧力が跳ね上がる。燃焼に伴う温度変化による体積変化が動力源。</p></div><div class="qa"><p>外の空気を吸わないといけないなら、入口にエアフィルターが必要なのも納得。ほこりに弱そう。</p></div></aside>
+
+<h3>バルブ：燃焼中に逆流しない仕組み</h3>
+<p>吸気と排気の入口・出口にはキノコ形のバルブがあり、カムシャフトのカム（卵形のでっぱり）で開け閉めされます。カムシャフトはベルトかチェーンでクランクシャフトとつながり、クランク2回転で1回転するので、開閉のタイミングが機械的に保たれます。バルブは燃焼室の内側から穴をふさぐ形なので、燃焼で圧力が上がるほど強く押し付けられて閉まります。なお、タイミングベルト式のエンジンでは10万km前後で交換が必要なことがあります（チェーン式は基本的に交換不要）。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>膨らませる空気を大気から吸うなら、膨張時に逆流しないのか？燃焼のタイミングで入口がふさがるような工夫や、逆止弁があるのでは。心臓みたい。</p><p class="a">入口と出口にバルブがあって、燃焼中はどちらも閉じている。心臓の弁は圧力差で動く逆止弁だが、エンジンのバルブはカムで強制的に開け閉めする「時計仕掛け」。</p></div></aside>
+
+<h3>トルクと回転数：電気にたとえると</h3>
+<table class="stack"><thead><tr><th>車</th><th>電気</th><th>補足</th></tr></thead><tbody>
+<tr><td>トルク（回す力）</td><td>電圧</td><td>押す強さ</td></tr>
+<tr><td>回転数</td><td>電流</td><td>流れの速さ</td></tr>
+<tr><td>出力 ＝ トルク × 回転数</td><td>電力 ＝ 電圧 × 電流</td><td>エネルギーの流れの量</td></tr>
+<tr><td>ギア（変速機）</td><td>変圧器</td><td>電力はほぼそのままに、比率を変える</td></tr>
+<tr><td>走行抵抗（空気、転がり、坂道）</td><td>負荷抵抗</td><td>ここで回転数（電流）が決まる</td></tr>
+<tr><td>車の重さ（慣性）</td><td>インダクタンス</td><td>T = J dω/dt と V = L dI/dt は同じ形</td></tr>
+</tbody></table>
+<ul>
+<li>アクセルは回転数ではなくトルクへの制御信号。1サイクルで燃やす空気とガソリンの量、つまり「1回の燃焼でどれだけ強く押すか」を決めます。</li>
+<li>回転数はサイクルが回る頻度そのもので、負荷とギアで決まります。出力 ＝（1回あたりのエネルギー）×（1秒あたりの回数）＝ トルク × 回転数。</li>
+<li>一定速度ではトルクと走行抵抗がつり合い、トルクが上回った分だけ加速します。ニュートラルで空ぶかしすると回転が急上昇するのは、負荷がないからです。</li>
+<li>カタログに「最大トルク ○N·m（○rpm）」と「最高出力 ○kW（○rpm）」の両方が書かれるのはこのためです。</li>
+<li>4気筒なら半回転ごとにどこかで燃焼が起き、重い円盤（フライホイール）が脈動をならすので、実質的に連続したトルクになります。</li>
+</ul>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>トルクの強さと回転数とギアは、電圧と電流と抵抗の関係に似ている？エンジンの出力は回転数ではなくトルクで、そこにギアという抵抗が入るので結果として回転数が決まる。アクセルは回転数ではなく、トルクに対する制御信号。</p><p class="a">ほぼ正解。ただしギアは抵抗ではなく変圧器（電力はそのままに比率を変える）で、抵抗に当たるのは車の走行抵抗（空気、転がり、坂道）。車の重さはインダクタンスに当たる。</p></div><div class="qa"><p>エンジンの強さを回転数で表すと、空回りでの回転数なのか、何をつないだときの回転数なのかわからない。むしろ軸を回すトルクの強さがエンジンを特徴づける量では。</p><p class="a">その通り。だからカタログには最大トルクと最高出力（＝トルク×回転数）の両方が書かれている。</p></div><div class="qa"><p>エンジン内部の仕組みからすると、出力がトルクというのがイメージしにくい。サイクルを回す回数がそのまま回転数になる気がする。むしろ、空気の膨張がピストンを（十分高頻度なので実質的に）連続で押し続けることがトルクとして効いてくる？</p><p class="a">両方正しい。回転数はサイクルの頻度そのもの。トルクは「1回の燃焼でどれだけ強く押すか」で、アクセルが決めるのはこちら。押し続けるイメージも合っていて、4気筒が交互に燃焼し、フライホイールが脈動をならすので実質的に連続したトルクになる（電源の平滑化と同じ）。</p></div></aside>
+
+<h3>どれくらい速く回っているか</h3>
+<table class="stack"><thead><tr><th>エンジン回転数</th><th>1シリンダーの点火</th><th>4気筒全体</th><th>1サイクルの時間</th></tr></thead><tbody>
+<tr><td>800 rpm（アイドリング）</td><td>約7回/秒</td><td>約27回/秒</td><td>約150ms</td></tr>
+<tr><td>2,000 rpm（普通の走行）</td><td>約17回/秒</td><td>約67回/秒</td><td>約60ms</td></tr>
+<tr><td>6,000 rpm（高回転）</td><td>50回/秒</td><td>200回/秒</td><td>20ms</td></tr>
+</tbody></table>
+<p>高回転ではピストンが1秒間に100往復し、平均秒速約18m、折り返しでの加速度は1000Gを超えます。これを支えているのがエンジンオイルの膜です（1-3）。出力はクランクシャフトという軸で、防振ゴムで車体から浮かせてあるので気づきにくいですが、信号待ちで感じる細かい振動がこの回転です。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>毎分数千回ということは、吸気→圧縮→燃焼→排気のサイクルが1秒に数十回回っている？そんなに高い頻度で可動部を動かせるものなのか。</p><p class="a">その通り（上の表）。それを支えているのがエンジンオイルの膜。</p></div><div class="qa"><p>エンジンの出力は、つまり回転する歯車。車の中では高速で回る何かがずっと動いているのか、あまり感じたことはなかった。個人的には、エンジンはミニ四駆のモーターを思い出した。</p><p class="a">出力はクランクシャフトという軸。ミニ四駆も高速のモーターの回転を歯車で落としてタイヤに伝えていて、構造はほぼ同じ。違いは、車は走行中にギア比を切り替えられること。</p></div></aside>
+
+<h2 id="fluids"><span class="no">1-3</span>エンジンオイル・冷却水・エアフィルター・スパークプラグ</h2>
+
+<h3>エンジンオイル：金属を油膜で浮かせる</h3>
+<p>オイルはエンジン下部のオイルパンにたまり、ポンプで汲み上げられてクランクシャフトやピストン周りに行き渡ります。金属同士は直接こすれず、オイルの膜の上に浮いた状態で動いています（流体潤滑）。</p>
+<p>燃焼室との仕切りは、ピストンとその外周の金属の輪（ピストンリング、普通3本）です。</p>
+<ul>
+<li>上の2本（コンプレッションリング）：燃焼ガスが下に漏れないよう密閉する</li>
+<li>一番下の1本（オイルリング）：壁のオイルをかき落とし、数ミクロンの薄い油膜だけを残す</li>
+<li>ほかに、バルブの軸のすき間を守るバルブステムシール、ヘッドとブロックの継ぎ目で燃焼室・冷却水路・油路を仕切るヘッドガスケットがある（壊れると冷却水とオイルが混ざったり、白煙が出たりする）</li>
+</ul>
+<p>仕切りは完全ではないので、オイルは次の理由で劣化し、定期交換が必要になります。</p>
+<ul>
+<li>燃焼ガスの吹き抜け（ブローバイガス）：すす、燃え残りのガソリン、水分、酸が混ざる（今の車はPCVバルブでこのガスを吸気側に戻して再燃焼させている）</li>
+<li>熱による酸化：壁の油膜は毎回炎にさらされ、オイル全体も100℃前後で循環している</li>
+<li>添加剤（洗浄剤、酸の中和剤）が使われて減る</li>
+<li>金属の摩耗粉が混ざる</li>
+</ul>
+<p>壁の油膜は毎回ほんの少し燃えるので、オイルは交換しなくても少しずつ減ります。交換時期が「距離か期間の早い方」なのは、酸化や水分が時間とともに進むからです。短距離ばかりでエンジンが温まりきらない使い方は、水分が飛ばずに残るため、オイルが傷みやすい条件とされます。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>エンジンオイルは、燃焼による気体の膨張を受け止めるピストンなどの可動部を潤滑にするもの。ガソリンの通る空間とは別のエリアを満たしているはず。系統が独立しているならあまり悪くならない気もするが、可動部なので表面の汚れが入って不純物が増え、定期的な交換が必要になる、という位置づけ？</p><p class="a">半分正解。燃焼室の外にあるのは合っているが、完全には切り離されていない。燃焼ガスの吹き抜けや、壁の油膜が毎回炎にさらされることで劣化する。若干でも燃焼室と接する箇所があるから交換が必要。</p></div><div class="qa"><p>人間も、骨と骨が直接こすれ合わないように関節に潤滑材が入っている。同じ発想？　ただ、潤滑油を挟むことと、エンジンの中でガソリンや空気が飛び交っていることは両立できるのか。直接接すると混ざってしまうので、何か仕切りがあるのでは。</p><p class="a">関節の発想と同じ（関節の潤滑液はリンパではなく滑液）。仕切りはピストンとピストンリングで、上の通り。</p></div></aside>
+
+<h3>冷却水：PCの水冷とほぼ同じ構成</h3>
+<ul>
+<li>通り道：エンジンブロックの中に作られた水路（ウォータージャケット）</li>
+<li>冷やす場所：車の最前部のラジエーター。走行風で冷やし、止まっているときや暑いときは電動ファンが回る。ポンプで循環させる（ラジエーター＋ファン＋ポンプ）</li>
+<li>温度：冷却水とエンジンブロックは約90℃に保たれる（ピストンの頭は約300℃、排気管の根元は数百℃）。冷えすぎると燃焼が悪くなり、オイルの水分も飛ばないので、90℃前後は意図的な設定</li>
+<li>サーモスタット：冷えているときはラジエーターを通さず、早く温める弁</li>
+<li>車の暖房は、この冷却水の熱を車内に回して使っている</li>
+</ul>
+<p>90℃でも沸騰しない理由は2つあります。</p>
+<table class="stack"><thead><tr><th>仕組み</th><th>効果</th></tr></thead><tbody>
+<tr><td>加圧（主役）</td><td>ラジエーターキャップで約1気圧ぶん圧力を上げ、沸点を約120℃に（圧力鍋と同じ原理）</td></tr>
+<tr><td>不凍液（エチレングリコール）</td><td>沸点上昇。50%濃度で大気圧でも約107℃、加圧と合わせて125〜130℃程度まで余裕。凝固点は50%で約−35℃、30%で約−15℃</td></tr>
+</tbody></table>
+<p>冷却水（LLC）は水＋不凍液＋防錆剤でできていて、防錆剤が減り、グリコールが酸化して酸ができてpHが下がると、エンジン内のアルミや鉄が腐食しやすくなります。LLC性能復活剤は、減った防錆剤やpH調整成分を補充する延命策です。</p>
+<p class="note">エンジンが熱いときにラジエーターキャップを開けると、圧力から解放された冷却水が沸騰して噴き出し、やけどの原因になります。冷却水の量は、冷えてから半透明のリザーバータンクの目盛りで確認します。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>冷却水は、エンジン本体に沿った配管を流れて熱を吸収し、どこかで冷ます（車体の底を這わせて空冷？）部品。PCのCPU冷却を思い出した。エンジンは超高温なのに空冷の冷却水で追いつくのか？ファンがあったり、冷却水自体を冷やす仕組みがあったりする？</p><p class="a">まさにPCの水冷と同じ構成（ラジエーター＋ファン＋ポンプ）。水路はエンジンブロックの中にあり、冷やす場所は車の最前部のラジエーター。目標は金属部分を90℃前後に保つことだけなので、十分間に合う。</p></div><div class="qa"><p>走行中のエンジン周りは90℃近くになっているのか。でも90℃だと冷却水が沸騰寸前では？不凍液が凝固点降下と同時に沸点上昇も起こしていて、結果的にマージンに余裕がある？</p><p class="a">沸点上昇も効いているが、主役は加圧（圧力鍋と同じ）。</p></div><div class="qa"><p>冷却水復活剤は、エンジンオイルと同じく配管の汚れ（金属イオンなど）が溶け出すので、pHを調整したり、あえて沈殿させる材料を入れて純度を上げたりして、配管が詰まらないようにするもの？</p><p class="a">pHの調整は正解。ただ沈殿させるのではなく、減った防錆剤を補充して腐食を防ぐもの。全部入れ替えるより安い延命策。</p></div></aside>
+
+<h3>エアフィルター：エンジンのマスク</h3>
+<p>エンジンは燃料より重さで約15倍の空気を吸います。混じった砂ぼこりがシリンダーに入ると、紙やすりのようにピストンや壁を傷つけるので、入口の紙のフィルターで止めます。目詰まりすると吸える空気が減り、燃費や力が落ちます。洗わずに丸ごと交換する部品です。</p>
+
+<h3>スパークプラグ：ガスコンロの点火装置</h3>
+<p>シリンダーの真上に刺さっていて、先端のすき間に数万ボルトの火花を飛ばし、圧縮した混合気に点火します。火花で電極がすり減ると火がつきにくくなるので交換が必要です。今主流のイリジウムプラグは長寿命で、交換時期はメーカー指定（メンテナンスノート）で確認します。ディーゼル車は圧縮の熱で自然着火するのでプラグがありません。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>スパークプラグはコンロの点火。確かに必要。</p></div></aside>
+
+<h2 id="drive"><span class="no">1-4</span>駆動系：変速機・デフ・ドライブシャフト</h2>
+
+<h3>変速機＝自転車のギア</h3>
+<p>変速機は、自転車のギアと同じものです。坂道では軽いギア、平地でスピードが出たら重いギア、を切り替えるのと同じことを、オートマ車はコンピューターが「今の速度」と「アクセルの踏み込み量」から自動で判断して行います。</p>
+<p>必要な理由は、エンジンが得意な回転数とタイヤが必要な回転数の範囲が合わないからです。エンジンは約800〜6,500rpmでしか回れず、0rpm（停止状態）からは力を出せません。一方タイヤは0rpmから、時速100kmで約800rpmまで使います。低いギアは「回転を落としてトルクを増やす」、高いギアは「回転を上げてトルクを減らす」変換です。電気自動車のモーターは0rpmから最大トルクを出せて1万rpm以上回るため、多くは変速機なし（固定の減速ギアだけ）で走れます。変速機はエンジンの弱点を補う装置です。</p>
+<table class="stack"><thead><tr><th>種類</th><th>仕組み</th><th>変速する人</th><th>免許</th></tr></thead><tbody>
+<tr><td>MT（マニュアル）</td><td>歯車5〜6段＋クラッチ</td><td>運転手</td><td>普通免許</td></tr>
+<tr><td>AT（ステップAT）</td><td>遊星歯車6〜10段＋トルクコンバーター</td><td>コンピューター</td><td>AT限定でOK</td></tr>
+<tr><td>CVT（無段変速機）</td><td>太さが変わる2つのプーリーを金属ベルトでつなぐ（無限段の自転車）</td><td>コンピューター</td><td>AT限定でOK</td></tr>
+</tbody></table>
+<p>この車（ガソリン車）はCVTです。CVTフルードは変速機の中のオイルで、ベルトとプーリーの間で適度な摩擦を出す役目もあり、エンジンオイルとは別物です。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>変速機は、入力も出力も自由に変えられるものだと思っていた。実際には、何種類かのギア比に切り替えられる歯車？　自転車で、坂道ではギアを1にしてこぎやすく、まっすぐな道でスピードが出てきたらギアを6に、とよくやるが、これのこと？　オートマなのでギアを意識したことがなかったが、自転車でやるこの操作を、オートマ車は勝手に判断してやってくれている？</p><p class="a">その通り。オートマ車は「今の速度」と「アクセルの踏み込み量」から自動でギアを選んでいる。CVTは段がない「無限段の自転車」。</p></div></aside>
+
+<h3>アクセルが決めるのは「速度」ではなく「力」</h3>
+<p>走行中はエンジンとタイヤが変速機を介して機械的につながっているので、エンジン回転数は「車速 × ギア比」で自動的に決まります。自由に決められるのは、アクセル（エンジンがどれだけ力を出すか）とギア比（そのとき何回転で回すか）の2つです。今の車はアクセルの踏み込み量をセンサーで読み、コンピューターがスロットルとギア比を同時に決めています。ぐっと踏み込むとギアを下げて回転を上げるので、エンジンが唸ります。</p>
+<p>速度を少し上げたいときは、アクセルを少し踏み増す → 力が増える → 加速する → 速度に比例してエンジン回転数も上がる、という順で、ギアは変わりません。ギアが変わるのは速度が大きく変わるときや強く加速したいときです（CVTは細かくギア比も調整し続けます）。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>エンジン自体も回転数が可変で、さらに変速機も可変。なぜ2か所も可変にする必要がある？　エンジンは運転手の期待する速度変化に柔軟に追従できないので、今後の加速に備えて程よく回しておく、という制御をしているのでは。だとすると、アクセルの踏み込みという1つの時系列入力から、ハードの制約に合わせて「エンジン回転数」と「変速機の動作」の2つを出力している？</p><p class="a">先回りして回しているわけではない。走行中はエンジンとタイヤがつながっているので、回転数は「車速×ギア比」で自動的に決まる。自由に決められるのはアクセル（力）とギア比の2つ。「1入力から2出力」という見方はオートマ車では当たっていて、コンピューターがスロットルとギア比を同時に決めている。</p></div><div class="qa"><p>変速機はギア比を固定値で切り替えるだけで、細かい調整はエンジンの回転数で行う？　例えばアクセルの踏み具合が40km/h相当から41km/h相当になったら、変わるのはエンジンの回転数？</p><p class="a">結果としてはそう。ただアクセルが直接決めているのは回転数ではなく力。自転車で、ギアはそのままにペダルを少し強く踏むと、加速してペダルを回す速さも上がるのと同じ。</p></div></aside>
+
+<h3>変速でガクッとしない理由</h3>
+<ul>
+<li>変速の一瞬だけ、コンピューターがエンジンの力を弱める</li>
+<li>古いギアを少しずつ離しながら新しいギアをつなぎ、0.数秒で切り替える</li>
+<li>エンジンと変速機の間に、オイルを介して力を伝えるクッション（トルクコンバーター）がある</li>
+<li>CVTはそもそも段がない</li>
+</ul>
+<p>発進時に0rpmのタイヤと800rpmのエンジンを直結できないので、どの方式にも「滑らせながらつなぐ」部品（MTはクラッチ、AT・CVTはトルクコンバーターなど）があります。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>自転車はギアを変えるとガクッとなるのに、車でそれを感じないのはなぜ？</p><p class="a">自転車は、ペダルに力をかけたままチェーンが一瞬で歯車を飛び移るから。車は上の工夫で和らげている（マニュアル車を慣れない人が運転すると、ちゃんとガクッとなる）。</p></div></aside>
+
+<figure>
+<svg width="100%" viewBox="0 0 680 410" role="img"><title>前輪駆動車の駆動系（上から見た図）</title><desc>車の前方に横向きのエンジンと変速機があり、デフから左右にドライブシャフトが伸びて前輪につながる。シャフトの両端に等速ジョイントがある。後輪は駆動しない。</desc>
+<text class="ts" x="290" y="38" text-anchor="middle">↑ 車の前方</text>
+<rect x="110" y="50" width="360" height="330" rx="30" fill="none" stroke="var(--t)" stroke-width="0.5" stroke-dasharray="4 4"/>
+<rect class="c-gray" x="96" y="120" width="26" height="64" rx="4" stroke-width="0.5"/><rect class="c-gray" x="458" y="120" width="26" height="64" rx="4" stroke-width="0.5"/>
+<rect class="c-gray" x="96" y="290" width="26" height="64" rx="4" stroke-width="0.5"/><rect class="c-gray" x="458" y="290" width="26" height="64" rx="4" stroke-width="0.5"/>
+<g class="c-coral"><rect x="180" y="70" width="120" height="60" rx="4" stroke-width="0.5"/><text class="th" x="240" y="100" text-anchor="middle" dominant-baseline="central">エンジン</text></g>
+<g class="c-coral"><rect x="306" y="75" width="70" height="50" rx="4" stroke-width="0.5"/><text class="th" x="341" y="100" text-anchor="middle" dominant-baseline="central">変速機</text></g>
+<line x1="340" y1="125" x2="340" y2="138" stroke="var(--t)" stroke-width="2"/>
+<circle class="c-gray" cx="340" cy="152" r="14" stroke-width="1"/>
+<line x1="326" y1="152" x2="122" y2="152" stroke="var(--t)" stroke-width="3"/><line x1="354" y1="152" x2="458" y2="152" stroke="var(--t)" stroke-width="3"/>
+<circle cx="140" cy="152" r="6" fill="#D85A30"/><circle cx="310" cy="152" r="6" fill="#D85A30"/><circle cx="370" cy="152" r="6" fill="#D85A30"/><circle cx="440" cy="152" r="6" fill="#D85A30"/>
+<line class="leader" x1="230" y1="156" x2="230" y2="188"/><text class="ts" x="180" y="202">ドライブシャフト</text>
+<line class="leader" x1="140" y1="160" x2="150" y2="220"/><text class="ts" x="150" y="234">等速ジョイント＋ブーツ（赤丸）</text>
+<line class="leader" x1="346" y1="166" x2="380" y2="186"/><text class="ts" x="350" y="202">デフ（差動装置）</text>
+<line class="leader" x1="484" y1="152" x2="504" y2="164"/><text class="ts" x="510" y="168">前輪（駆動輪）</text>
+<line class="leader" x1="484" y1="322" x2="504" y2="322"/><text class="ts" x="510" y="326">後輪（駆動しない）</text>
+</svg>
+<figcaption>図4　前輪駆動（FF）車の駆動系を上から見たところ</figcaption>
+</figure>
+
+<h3>デフとドライブシャフト</h3>
+<ul>
+<li>ドライブシャフト：変速機（とデフ）から出た回転を左右の前輪に届ける軸</li>
+<li>デフ（差動装置）：カーブでは外側のタイヤが長い距離を走るので、力を左右に分けながら回転差を吸収する</li>
+<li>等速ジョイント：軸の両端にある関節。溝を掘った内外の部品の間に鉄のボールを6個ほど挟み、角度が変わるとボールが溝を転がって位置を変える。腕を回しながら手首を曲げられるのと同じで、ハンドルを切ったりサスペンションが上下したりしても滑らかに回転を伝える</li>
+<li>ドライブシャフトブーツ：等速ジョイントを覆う、グリース入りの蛇腹状のゴム。破れるとグリースが飛び、砂や水が入ってジョイントが壊れるので、破れは車検不合格</li>
+</ul>
+<p>前輪が「曲がる」と「回す」を兼ねて可動部が集中するのは弱点ですが、エンジン・変速機・デフを前にまとめられて床が平らで広く、軽く安くなり、重いエンジンが駆動輪に乗るので雪道でも滑りにくい、という利点から、日本の普通乗用車の主流になっています。役割を分けた後輪駆動車は、床下に車の前から後ろへ回転を運ぶ長い軸（プロペラシャフト）が通ります。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>前輪は曲がる機能も動く機能も兼ねている。曲がるには回転軸も曲げないといけないはず。歯車のかみ合わせが、タイヤが曲がってもうまくはまるように設計されている？　素朴に考えると、回転する可動部と曲がる可動部が1か所に集まっていると故障の元になりそうだが、なぜこの設計？</p><p class="a">歯車ではなく、等速ジョイントという「手首」のような関節で実現している。可動部の集中は確かに弱点で、だからブーツの破れが車検項目になっている。それでも前輪駆動が主流なのは、車内が広く、軽く安く、雪道に強いから。</p></div><div class="qa"><p>等速ジョイントの動画を検索して見た。すごいモジュール。最初に思いついた人はすごい。文章だけで理解した気になるのではなく、実物を見て「自分だったらどう作るか」「なぜこうなっているのか」を都度考えることが、理解度・解像度を上げるのに重要。</p></div></aside>
+
+<h2 id="chassis"><span class="no">1-5</span>走る・曲がる・止まる：サスペンションとブレーキ</h2>
+
+<h3>サスペンション：RLC回路のようなクッション</h3>
+<p>各タイヤと車体の間に、ばね（コイルスプリング）と、ショックアブソーバー（ダンパー）が組み合わさって入っています。ばねが段差の衝撃を受け止め、ダンパーがオイルの通る小さな穴の抵抗で揺れのエネルギーを熱にして早く止めます（注射器の押し子をゆっくりしか押せないのと同じ原理）。車体の重さがL、ばねがC、ダンパーがRのRLC回路で、すぐ収まる減衰に調整されています。</p>
+<p>役割は乗り心地と、凸凹道でもタイヤを路面に押し付け続けること。タイヤが浮くと加速もハンドルもブレーキも効かないので、安全面でも重要です。車検ではダンパーのオイル漏れや、取り付け部のゴムの劣化を見ます。</p>
+
+<h3>ブレーキ：回転する円盤を挟んで止める</h3>
+<p>ディスクブレーキは、タイヤと一緒に回る鉄の円盤（ディスク／ローター）を、キャリパーの中のブレーキパッド（樹脂に金属繊維などを混ぜた摩擦材）で挟んで止めます。ペダルの力はブレーキフルードで伝わり、小さなピストンから大きなピストンへ伝えることで、パスカルの原理で何倍にもなります（倍力装置のアシスト付き）。</p>
+<p>ブレーキは運動エネルギーを摩擦で熱に変えて捨てる装置です。1.5トンの車が時速100kmから止まると約580kJの熱が出ます（水1.5Lを約90℃温められる量）。</p>
+<table class="stack"><thead><tr><th>課題</th><th>対策</th></tr></thead><tbody>
+<tr><td>熱</td><td>ディスクは熱をためやすい鋳鉄。中が空洞のフィンで風が通るベンチレーテッドディスクが多い。強いブレーキで数百℃になる</td></tr>
+<tr><td>摩耗</td><td>パッドがわざとすり減る消耗品として高価なディスクを守る。残りが少なくなるとキーキー鳴るウェアインジケーター付きが多い</td></tr>
+<tr><td>フルードの劣化</td><td>フルードは水分を吸って沸点が下がる。長い下り坂で沸騰して泡ができると、ペダルを踏んでも力が伝わらない（ベーパーロック）。だから2年ごとに交換する</td></tr>
+</tbody></table>
+<p>日本の小型車の後輪は、回転する筒の内側にブレーキシューを外向きに押し付けるドラムブレーキのことも多いです。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>ブレーキは、回転しているタイヤの内部の円盤を、外からゴムのようなもので挟んで止めている？　だとすると熱や摩耗が気になる。</p><p class="a">構造は想像通り（挟むのはゴムではなく摩擦材のパッド）。熱と摩耗の対策は上の表。</p></div></aside>
+
+<h3>パーキングブレーキ（サイドブレーキ）</h3>
+<p>普通のブレーキは油圧で押すので、足を離すと解除されます。パーキングブレーキは別系統で、主に後輪のブレーキをワイヤーや電動モーターで機械的に締め付けたままロックします。駐車中に止めておくためのもので、油圧系が壊れたときの予備にもなります。</p>
+
+<h3>エンジンブレーキ</h3>
+<p>アクセルを離すと燃料が止まり、惰性で回るタイヤがギアを通じてエンジンを逆に回します。燃料のないエンジンを回す抵抗（空気を吸って押し出す抵抗や内部の摩擦）がブレーキになります。電源を切ったモーターを外から回すと抵抗を感じるのに近い現象です。低いギアほどエンジンが速く回されて強く効くので、長い下り坂ではLやBレンジに入れ、足のブレーキの過熱（ベーパーロックなど）を防ぎます。ハイブリッド車や電気自動車では、モーターを発電機として回して電気を回収します（回生ブレーキ）。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>エンジンブレーキは普通のブレーキとどう違う？　変速機のギア比をあえて通常ではない値にする、といった話？</p><p class="a">ギア比は特別ではなく、単に低いギアを使うだけ。燃料が止まったエンジンを、タイヤが逆に回す抵抗がブレーキになる。</p></div></aside>
+
+<h2 id="electric"><span class="no">1-6</span>電装：バッテリーとホーン</h2>
+
+<h3>バッテリー：12Vの鉛蓄電池</h3>
+<p>中身は鉛の板と薄い硫酸の液です。安く、一瞬で大電流を出せ、寒さや乱暴な扱いに強いので、100年以上前からの方式が今も使われています。</p>
+<table class="stack"><thead><tr><th>場面</th><th>入力（充電）</th><th>出力（使い道）</th></tr></thead><tbody>
+<tr><td>エンジン始動時</td><td>―</td><td>セルモーター。数秒間だけ数百Aを流す一番の大仕事（エンジンは0rpmから自力で始動できない）</td></tr>
+<tr><td>エンジン停止中</td><td>なし（一切充電されない）</td><td>ライト、室内灯、ナビの記憶、時計、スマートキーの受信待ち、防犯装置（暗電流）</td></tr>
+<tr><td>走行中</td><td>オルタネーターが発電し、電装品を賄いつつ余りで充電</td><td>ほぼ使わない</td></tr>
+</tbody></table>
+<p>オルタネーターはベルトでクランクシャフトに回してもらう発電機で、エンジン出力の一部（数百W〜1kW強、燃費で数%）が常に発電に使われています。電装品を多く使うほど重くなります。今の車は、加速中は発電を控え、減速中（エンジンブレーキ中）に多めに発電して、捨てるはずの運動エネルギーで充電しています。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>「バッテリーが上がる」とよく聞くが、何に使われていて、どうやって充電しているのか（インとアウト）を理解しないと、どう対策すればよいかわからない。おそらく液体電池？</p><p class="a">液体の電池（鉛蓄電池）で正解。インとアウトは上の表の通り。</p></div><div class="qa"><p>オルタネーターがエンジンに付いているということは、エンジンの出力の一部を定常的に割いて、タイヤを回すだけでなくバッテリーの充電にも使っている？</p><p class="a">その通り。発電機は取り出す電流が多いほど回すのが重くなるので、電装品を使うほど燃料を使う。</p></div></aside>
+
+<h3>バッテリーが上がる原因と対策</h3>
+<table class="stack"><thead><tr><th>原因</th><th>中身</th></tr></thead><tbody>
+<tr><td>エンジンを止めたまま電気を使う</td><td>ライトや室内灯のつけっぱなし</td></tr>
+<tr><td>長期間乗らない</td><td>暗電流と自然放電。健康なバッテリーなら1ヶ月程度は平気なことが多いが、2〜3ヶ月で危なくなる。古いバッテリーや駐車監視ドラレコ付きはもっと早い</td></tr>
+<tr><td>短距離ばかり乗る</td><td>始動で使った分を取り戻す前に止めてしまう</td></tr>
+<tr><td>寒さ</td><td>化学反応が鈍り、出せる電流が減る（冬の朝に上がりやすい）</td></tr>
+<tr><td>劣化</td><td>寿命は2〜5年。ためられる量そのものが減る</td></tr>
+</tbody></table>
+<ul>
+<li>週に1回くらい、30分以上走る</li>
+<li>降りるときにライトと室内灯が消えているか確認する</li>
+<li>エンジンのかかり（キュルキュル）が遅いと感じたら点検してもらう</li>
+<li>長く乗らないときは家庭用充電器を使う。数ヶ月単位ならマイナス端子を外す（時計やナビの設定が消えることがある）</li>
+<li>上がったら、ほかの車からのジャンプスタートか、自動車保険のロードサービス（無料のことが多い）</li>
+</ul>
+<p>鉛蓄電池は空まで放電すると極板に硫酸鉛の結晶がこびりつき（サルフェーション）、寿命が一気に縮むので、一度上がったバッテリーは早めの交換を考えます。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>長期間乗らないと、エンジンを起動することすらできなくなる？　そんな危ない仕様なのか。</p><p class="a">その通り。ただ数週間ですぐ起きるわけではなく、ジャンプスタートやロードサービスで復活できる。空まで放電すると寿命が縮むのは要注意。</p></div></aside>
+
+<h3>アイドリングストップとバッテリー</h3>
+<p>この車はガソリン車でアイドリングストップ付きなので、12Vバッテリーへの負担は大きめです。始動回数が桁違いに増えるうえ、停止中の電気（エアコンの送風、ライト、ナビ）をすべてバッテリーが賄います。そのため専用バッテリーが使われ、普通品より高く寿命も2〜3年程度と短めで、交換時も専用品が必要です。</p>
+<ul>
+<li>車側はバッテリーの状態を監視していて、充電不足、エアコン強使用、エンジンが冷えているときなどはエンジンを止めない。最近アイドリングストップしなくなったら、バッテリーが弱ってきたサインのことがある</li>
+<li>燃費改善は数%程度。バッテリーをいたわりたいならOFFスイッチを使う選択肢もある</li>
+</ul>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>今乗っている車はアイドリングストップで交差点のたびにエンジンが止まる。燃費はいいのかもしれないが、バッテリーには大きな負担では？</p><p class="a">負担になる。だから専用バッテリーが使われている。</p></div></aside>
+
+<h3>ホーン（警音器）</h3>
+<p>ハンドル中央を押すと鳴るクラクションです。電磁石が鉄の板を引き寄せると接点が離れて電流が切れ、ばねで戻るとまたつながる、を1秒間に数百回くり返して振動板を鳴らすブザーと同じ仕組みです。車検では鳴るか、音量が決められた範囲かを確認します。道路交通法では、「警笛鳴らせ」の標識がある場所か、危険を避けるためやむを得ないときにしか鳴らせません。</p>
+
+<div class="part"><small>第2部</small>車検とメンテナンス</div>
+<h2 id="shaken"><span class="no">2-1</span>車検・点検・交換提案は別物</h2>
+<p>車検の見積もりに並ぶ項目は、法律で義務付けられた検査と、お店の予防整備の提案が混ざっています。この区別が一番大事です。</p>
+<table class="stack"><thead><tr><th>区分</th><th>中身</th><th>義務</th></tr></thead><tbody>
+<tr><td>車検（継続検査）</td><td>国の安全・環境基準（保安基準）を満たしているかの検査</td><td>受けることが法律上の義務</td></tr>
+<tr><td>法定24ヶ月点検</td><td>決められた点検項目を見て、悪い所があれば直す</td><td>点検は義務。交換は必要に応じて</td></tr>
+<tr><td>消耗品の交換提案</td><td>「交換時期が近いので、ついでに替えませんか」という予防整備</td><td>任意（多くは車検の合否とは無関係）</td></tr>
+</tbody></table>
+<h3>交換時期の基準はどこにあるか</h3>
+<p>部品をいつ交換するかを定めた法律はありません。国が定めるのは、合格の条件（保安基準：タイヤの溝1.6mm以上、ライトが点灯するなど）と、点検する項目だけです。交換時期の目安はメーカーがメンテナンスノートで示し、お店はそれに自分たちの判断を加えて提案しています。トヨタの目安は、エンジンオイルが標準「1年または1.5万km」、シビアコンディション（短距離走行が多いなど）「半年または7,500km」、ブレーキフルードは2年ごと（初回は3年）です。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>今年の夏に中古で買ったときにいろいろ整備してもらっているので、半年にしては交換項目が多いと感じた。交換基準は公的に存在するはず（さすがに事業者独自ではないと思う）。それに照らして妥当か、交換しなくてもいいのに交換されていないか。</p><p class="a">法律で決まった交換時期はなく、基準はメーカーの目安。それに照らすと今回の明細に不自然な項目はなく、任意と言えるのは添加剤類とOBD診断くらいだった（2-3）。</p></div></aside>
+
+<h2 id="items"><span class="no">2-2</span>車検で確認される項目と、よく提案される交換項目</h2>
+<h3>車検で確認される主な項目</h3>
+<table class="stack"><thead><tr><th>項目</th><th>何を見ているか</th></tr></thead><tbody>
+<tr><td>車の同一性</td><td>車台番号などが車検証と一致しているか</td></tr>
+<tr><td>ライト類</td><td>点灯するか、ヘッドライトの明るさや向き</td></tr>
+<tr><td>ブレーキ</td><td>決められた制動力が出るか（機械で測定）</td></tr>
+<tr><td>スピードメーター</td><td>表示と実際の速度のずれ</td></tr>
+<tr><td>排ガス</td><td>有害物質が基準値以下か</td></tr>
+<tr><td>タイヤ</td><td>溝が1.6mm以上あるか、ひび割れがないか</td></tr>
+<tr><td>足回り・下回り</td><td>まっすぐ走るか（サイドスリップ）、オイル漏れ、ゴム部品（ドライブシャフトブーツなど）の破れ</td></tr>
+<tr><td>ワイパー・ホーン・ウォッシャー液</td><td>正常に動くか</td></tr>
+<tr><td>マフラー</td><td>穴あきがないか、音量が基準内か</td></tr>
+<tr><td>OBD検査</td><td>2021年10月以降に型式指定を受けた新型車だけが対象。この車は対象外</td></tr>
+</tbody></table>
+
+<h3>よく提案される交換項目</h3>
+<p>目安は一般的なもので、実際の基準はメーカー指定です。「車検必須」は、ひどい状態だと不合格になるかどうかです。</p>
+<table class="stack"><thead><tr><th>項目</th><th>何の部品か</th><th>交換目安</th><th>車検必須？</th></tr></thead><tbody>
+<tr><td>エンジンオイル</td><td>エンジン内部の潤滑・冷却・洗浄</td><td>半年〜1年、5千〜1.5万km</td><td>×（ただし交換しないとエンジンが傷む）</td></tr>
+<tr><td>オイルフィルター（エレメント）</td><td>オイルの汚れをこし取るフィルター</td><td>オイル交換2回に1回</td><td>×</td></tr>
+<tr><td>オイルドレンパッキン</td><td>オイルを抜く栓のワッシャー（使い捨て）</td><td>オイル交換ごと</td><td>×</td></tr>
+<tr><td>ブレーキフルード</td><td>ペダルの力をブレーキに伝える液体</td><td>2年（車検ごと）</td><td>△（漏れや劣化がひどければ）</td></tr>
+<tr><td>ブレーキパッド</td><td>ディスクを挟む摩擦材</td><td>残量次第</td><td>△（すり減りすぎで不合格）</td></tr>
+<tr><td>冷却水（LLC）</td><td>エンジンを冷やす液体</td><td>メーカー指定（長寿命タイプは初回が長い）</td><td>×</td></tr>
+<tr><td>CVTフルード</td><td>変速機の中の油</td><td>メーカーにより無交換〜数万km</td><td>×</td></tr>
+<tr><td>バッテリー</td><td>始動用の電池</td><td>2〜5年（アイドリングストップ車は短め）</td><td>×</td></tr>
+<tr><td>ワイパーゴム</td><td>ガラスを拭くゴム</td><td>約1年</td><td>△（拭けないと不合格）</td></tr>
+<tr><td>エアフィルター</td><td>エンジンが吸う空気のフィルター</td><td>2〜5万km</td><td>×</td></tr>
+<tr><td>エアコンフィルター</td><td>車内に入る空気のフィルター</td><td>約1年</td><td>×</td></tr>
+<tr><td>スパークプラグ</td><td>点火装置</td><td>メーカー指定（長寿命タイプが主流）</td><td>×</td></tr>
+<tr><td>ドライブシャフトブーツ</td><td>等速ジョイントを覆うゴム</td><td>破れたら交換</td><td>○（破れは不合格）</td></tr>
+</tbody></table>
+
+<h2 id="record"><span class="no">2-3</span>2026年12月の車検の記録</h2>
+<p>部品代と作業・技術料の合計は53,760円（税抜、明細の読み取りによる）で、法定費用（重量税、自賠責保険、印紙代）は別です。必須の修理は左バックランプの電球交換だけで、ほかは予防整備でした。ブレーキフルードとタイヤローテーションが無料になっていて、全体として良心的な部類です。</p>
+<table class="stack"><thead><tr><th>項目</th><th>部品代（円）</th><th>作業・技術料（円）</th><th>評価</th></tr></thead><tbody>
+<tr><td>立会い点検料（休日）</td><td>―</td><td>9,800</td><td>基本料金（休日対応）</td></tr>
+<tr><td>検査料</td><td>―</td><td>13,000</td><td>基本料金</td></tr>
+<tr><td>事務手数料</td><td>―</td><td>3,500</td><td>基本料金</td></tr>
+<tr><td>OBD診断・点検料</td><td>―</td><td>2,500</td><td>任意。法定OBD検査の対象外なので、お店独自の故障診断。11年目の車なら安心料として悪くない</td></tr>
+<tr><td>エンジンオイル（Mobil 0W-16、3.6L）</td><td>7,560</td><td>―</td><td>妥当。夏に交換済みなら約半年ぶりで、シビアコンディションの目安どおり</td></tr>
+<tr><td>オイルエレメント</td><td>1,100</td><td>1,000</td><td>妥当</td></tr>
+<tr><td>オイルドレンパッキン</td><td>100</td><td>―</td><td>妥当（毎回交換する使い捨て部品）</td></tr>
+<tr><td>インジェクタークリーナー（燃料添加剤）</td><td>1,800</td><td>―</td><td>一番の任意項目。燃料噴射ノズルの汚れ落とし。なくても困らない</td></tr>
+<tr><td>LLC性能復活剤</td><td>1,500</td><td>―</td><td>任意。冷却水そのものの交換歴を確認するほうが意味がある</td></tr>
+<tr><td>ブレーキフルード（DOT3）</td><td>サービス（無料）</td><td>―</td><td>妥当（メーカー目安でも車検ごと）</td></tr>
+<tr><td>エアコンフィルター</td><td>4,200</td><td>1,000</td><td>妥当。値段は高めのグレード</td></tr>
+<tr><td>左バックランプの電球（内装パネル外し）</td><td>―</td><td>2,000</td><td>必須（後退灯が切れていると不合格）</td></tr>
+<tr><td>ワイパーゴム（前2本・後ろ1本）</td><td>4,700</td><td>―</td><td>妥当（目安1年）</td></tr>
+<tr><td>タイヤローテーション</td><td>―</td><td>無料のようす</td><td>お得</td></tr>
+<tr><td>ショートパーツ他</td><td>1,000</td><td>―</td><td>細かい消耗品</td></tr>
+<tr><td>割引</td><td>―</td><td>−1,000</td><td>―</td></tr>
+<tr><td>合計（税抜）</td><td>21,960</td><td>31,800</td><td>部品＋作業で53,760</td></tr>
+</tbody></table>
+<p>任意と言える項目（燃料添加剤、LLC復活剤、OBD診断）は合計5,800円です。基本料金（立会い点検料、検査料、事務手数料）の28,800円は、整備工場として標準的な範囲です。</p>
+<aside class="memo"><span class="tag">メモ</span><div class="qa"><p>エアコンフィルターは交換前の実物を見せてもらった。確かにほこりが結構ついていたので、交換に違和感はなかった。夏に交換していたかはわからないが、もしそうなら早すぎる気もする。使い方の問題？</p><p class="a">次回は整備記録簿で前回の交換時期を確認する（2-4）。</p></div><div class="qa"><p>最初は実費を31,800円と思っていたが、それは作業・技術料だけで、実際は部品金額との合計だった。思ったよりかかった。</p></div></aside>
+
+<h2 id="next"><span class="no">2-4</span>次回の車検（2028年12月）に向けたチェックリスト</h2>
+<p>次回は約13年目の車になります。見積もりの段階で「必須か推奨か」を分けて判断するのがポイントです。</p>
+<h3>見積もりを受け取る前</h3>
+<ul>
+<li>車検証ケースの整備記録簿（2026年夏の購入時、2026年12月の車検）で、各部品の前回交換時期と距離を確認する</li>
+<li>メーカーのメンテナンスノートで、エンジンオイル、CVTフルード、冷却水、スパークプラグの指定交換時期を確認する</li>
+<li>この2年でアイドリングストップしなくなった、エンジンのかかりが遅いなどの症状がないか振り返る（バッテリーのサイン）</li>
+</ul>
+<h3>見積もりを受け取ったら</h3>
+<ul>
+<li>「車検に通すのに必要なのはどれですか？」と聞いて、必須と推奨を分けてもらう</li>
+<li>前回からの経過が短い項目（エンジンオイル、エアコンフィルター、ワイパーなど）は、距離と期間を見て判断する</li>
+<li>燃料添加剤や復活剤などの添加剤類は、断ってよい候補</li>
+<li>交換した古い部品は見せてもらう（今回のエアコンフィルターのように、判断の材料になる）</li>
+</ul>
+<h3>次回あたりで話題になりそうな部品</h3>
+<ul>
+<li>冷却水：11年目の今回は復活剤で対応。交換歴がなければ、次回は液そのものの交換を検討</li>
+<li>CVTフルード：交換歴とメーカー指定を確認</li>
+<li>バッテリー：アイドリングストップ用は2〜3年が目安。交換歴が不明なら、次回点検で状態を見てもらう</li>
+<li>ブレーキパッド、タイヤ：残量を点検結果で確認する</li>
+<li>ドライブシャフトブーツ：年数とともに破れやすくなる、車検で見られるゴム部品</li>
+</ul>
+
+</main>
+</body>
+</html>

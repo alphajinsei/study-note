@@ -1,0 +1,7 @@
+---
+import { tagUrl } from '../lib/notes';
+
+interface Props { tag: string; count?: number }
+const { tag, count } = Astro.props;
+---
+<a class="tag" href={tagUrl(tag)}>{tag}{count !== undefined && <span class="n">{count}</span>}</a>

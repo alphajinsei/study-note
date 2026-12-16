@@ -1,0 +1,49 @@
+---
+// Markdown のノートのページ。HTML のノートはここを通らず、public/notes/<slug>/index.html がそのまま出る。
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tag from '../../components/Tag.astro';
+import { getNotes, ymd, historyUrl, type Note } from '../../lib/notes';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const entries = await getCollection('notes');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, note: notes.find((n) => n.kind === 'md' && n.slug === entry.slug)! },
+  }));
+}
+
+interface Props { entry: CollectionEntry<'notes'>; note: Note }
+const { entry, note } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<Base title={note.title} description={note.description} type="article">
+  <article class="post">
+    <header class="post-head">
+      <h1>{note.title}</h1>
+      <div class="post-meta">
+        <span class="date">
+          <time datetime={ymd(note.date)}>{ymd(note.date)}</time>
+          {note.updated && <> ・ 更新 <time datetime={ymd(note.updated)}>{ymd(note.updated)}</time></>}
+        </span>
+        {note.tags.length > 0 && <span class="tags">{note.tags.map((t) => <Tag tag={t} />)}</span>}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-after">
+      {note.dialogues.length > 0 && (
+        <nav class="related" aria-label="このノートのもとになった会話">
+          <h2 class="section-label">このノートのもとになった会話</h2>
+          {note.dialogues.map((d) => <a href={d.url}>{d.title}</a>)}
+        </nav>
+      )}
+      <p class="history"><a href={historyUrl(note)}>このノートの変更の履歴（GitHub）</a></p>
+    </footer>
+  </article>
+</Base>
