@@ -33,5 +33,6 @@
 
 ## 現在地
 
-- 2026-12-17：ひな形を作り、車検メモを取り込んだ。車種などのヘッダー4項目、本文中の車種3か所、明細の店ごとの品目名2つを加工した。手元での表示は確認済み。
-- 次：GitHub のリポジトリを作って push、Cloudflare Pages と接続（ダッシュボードでの手作業）、カスタムドメイン `study-note.alphajinsei.com`、Web Analytics。そのあと portfolio に載せる。
+- 2026-12-17：ひな形を作り、車検メモを取り込んだ。車種などのヘッダー4項目、本文中の車種3か所、明細の店ごとの品目名2つを加工した。
+- 2026-12-17：公開した。GitHub の公開リポジトリ `alphajinsei/study-note`、Cloudflare Pages のプロジェクト `study-note`（本番ブランチ main、プリセット Astro、出力先 dist）、カスタムドメイン `study-note.alphajinsei.com`、Web Analytics を有効にした（ダッシュボードでの手作業）。
+- 次：portfolio に載せる。
